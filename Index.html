@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COQY Coffee</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: hero hijau daun kopi, lalu tentang, proses, daftar menu bergaya papan kedai, kontak */
+:root{--bg:#eef1ea;--surface:#fbfcf9;--fg:#16231c;--muted:#55665b;--line:#cdd6cb;--leaf:#17432f;--on-leaf:#eef5e9;--cherry:#b0222f;--on-cherry:#fff;--accent-text:#a31f2b;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1713;--surface:#17221c;--fg:#e8eee5;--muted:#9fb0a4;--line:#2c3b32;--leaf:#1b3b2b;--on-leaf:#eef5e9;--cherry:#c8313f;--on-cherry:#fff;--accent-text:#ff8a90;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1713;--surface:#17221c;--fg:#e8eee5;--muted:#9fb0a4;--line:#2c3b32;--leaf:#1b3b2b;--on-leaf:#eef5e9;--cherry:#c8313f;--on-cherry:#fff;--accent-text:#ff8a90;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+*{box-sizing:border-box}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+header{background:var(--leaf);color:var(--on-leaf);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:18px}
+.logo{font:800 1.6rem var(--display);letter-spacing:.02em}
+.logo i{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--cherry);margin-left:.12em}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding-block:56px 72px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hero p{margin-top:22px;font-size:1.1rem;opacity:.88;max-width:46ch}
+.hero svg{width:100%;max-width:340px;justify-self:center;height:auto}
+.btn{font:600 .95rem var(--body);border:1.5px solid transparent;border-radius:999px;padding:11px 20px;cursor:pointer;background:var(--cherry);color:var(--on-cherry);text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:disabled{opacity:.6;cursor:wait}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+section{padding-block:72px;scroll-margin-top:8px}
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:32px}.split>*{min-width:0}
+.split p+p{margin-top:16px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.values div{border-top:2px solid var(--fg);padding-top:16px}
+.values h3,.steps h3{font-size:1.25rem;margin-bottom:8px}
+.values p,.steps p{color:var(--muted)}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--cherry);color:var(--on-cherry);font:800 1.1rem var(--display);margin-bottom:16px}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.chip{font:500 .9rem var(--body);padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+form{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:20px;margin-top:24px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+label{display:grid;gap:5px;font-size:.85rem;font-weight:600;min-width:0}
+label.full,.form-end{grid-column:1/-1}
+input,select{font:400 1rem var(--body);padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.form-end{display:flex;gap:10px;flex-wrap:wrap}
+form .ghost{color:var(--fg)}
+#list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.item{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;min-height:300px;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;background:linear-gradient(145deg,#2c6a4c,#0e2a1d)}
+.item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.item::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,14,10,.92),rgba(8,14,10,.62) 48%,rgba(8,14,10,.08))}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.item h3{font-size:1.4rem;font-weight:800;min-width:0;overflow-wrap:anywhere}
+.price{font:800 1.1rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.item p{font-size:.93rem;margin-top:6px;overflow-wrap:anywhere;opacity:.9}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tag{font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;font-weight:600;opacity:.85}
+.del{font:600 .85rem var(--body);background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;cursor:pointer;padding:5px 13px}
+.del.confirm{background:var(--cherry);border-color:var(--cherry)}
+.link{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer}
+#login{background:transparent;border-color:rgba(238,245,233,.35);grid-template-columns:1fr 1fr auto;align-items:end;margin:0 0 32px}
+#login input{background:var(--surface);color:var(--fg)}
+#loginMsg{grid-column:1/-1}
+#demo{margin-top:18px;padding:12px 16px;border:1.5px dashed var(--accent-text);border-radius:10px;max-width:none}
+#status{margin-top:20px;color:var(--muted)}
+#msg{color:var(--accent-text);font-weight:600;margin-top:12px}
+footer{background:var(--leaf);color:var(--on-leaf)}
+.contact{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-block:64px 32px}.contact>*{min-width:0}
+.contact h3{font-size:1.1rem;margin-bottom:8px}
+.fine{padding-block:0 32px;font-size:.85rem;opacity:.75}
+@media (max-width:760px){.hero,.split,.contact{grid-template-columns:1fr}.hero{padding-block:32px 52px}.hero svg{max-width:220px}.values{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}form,#login{grid-template-columns:1fr}section{padding-block:52px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+</style>
+
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav><span class="logo">COQY<i></i></span>
+   <ul><li><a href="#tentang">Tentang</a></li><li><a href="#proses">Proses</a></li><li><a href="#menu">Menu</a></li><li><a href="#kontak">Kontak</a></li></ul>
+  </nav>
+  <div class="hero">
+   <div>
+    <h1>Kopi jujur, dari biji sampai cangkir.</h1>
+    <p>COQY adalah perusahaan kopi yang menyajikan rasa Nusantara dengan cara sederhana: biji pilihan, sangrai terukur, dan seduhan yang teliti.</p>
+    <div class="actions"><a class="btn" href="#menu">Lihat menu</a><a class="btn ghost" href="#tentang">Kenali COQY</a></div>
+   </div>
+   <svg viewBox="0 0 300 300" aria-hidden="true">
+    <circle cx="150" cy="150" r="140" fill="none" stroke="#eef5e9" stroke-opacity=".25" stroke-width="2" stroke-dasharray="3 9"/>
+    <g transform="rotate(32 150 150)">
+     <ellipse cx="150" cy="150" rx="78" ry="108" fill="#b0222f"/>
+     <path d="M150 46C108 100 192 190 150 254" fill="none" stroke="#17432f" stroke-width="13" stroke-linecap="round"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section id="tentang"><div class="wrap">
+  <div class="split">
+   <h2>Tentang COQY</h2>
+   <div><p>Kami percaya secangkir kopi yang baik lahir dari perhatian pada hal kecil. Mulai dari memilih buah kopi yang matang sampai menakar air saat menyeduh.</p><p>COQY ingin menjadi tempat singgah yang akrab, untuk memulai pagi, bekerja, atau mengobrol sampai sore.</p></div>
+  </div>
+  <div class="values">
+   <div><h3>Biji pilihan</h3><p>Mengutamakan kopi dari kebun Nusantara dengan karakter rasa yang jelas.</p></div>
+   <div><h3>Rasa konsisten</h3><p>Takaran, gilingan, dan waktu seduh dijaga di setiap cangkir.</p></div>
+   <div><h3>Ruang yang hangat</h3><p>Pelayanan ramah untuk pelanggan baru maupun langganan.</p></div>
+  </div>
+ </div></section>
+
+ <section id="proses" class="band"><div class="wrap">
+  <h2>Perjalanan secangkir kopi</h2>
+  <ol class="steps">
+   <li><h3>Petik</h3><p>Buah kopi dipetik saat sudah merah.</p></li>
+   <li><h3>Olah</h3><p>Biji dipisahkan dari buahnya, lalu dikeringkan.</p></li>
+   <li><h3>Sangrai</h3><p>Profil sangrai disesuaikan dengan karakter biji.</p></li>
+   <li><h3>Seduh</h3><p>Digiling saat dipesan dan diseduh dengan takaran pas.</p></li>
+  </ol>
+ </div></section>
+
+ <section id="menu"><div class="wrap">
+  <div class="menu-head"><h2>Menu kami</h2><button class="btn" id="addBtn" hidden>+ Tambah menu</button></div>
+  <form id="form" hidden novalidate>
+   <label>Nama menu<input id="nama" maxlength="60" autocomplete="off"></label>
+   <label>Harga (Rp)<input id="harga" type="number" min="0" step="500" inputmode="numeric"></label>
+   <label>Kategori<select id="kategori"><option>Kopi</option><option>Non-kopi</option><option>Camilan</option></select></label>
+   <label class="full">Deskripsi singkat (opsional)<input id="deskripsi" maxlength="140" autocomplete="off"></label>
+   <label class="full">Foto latar menu (JPG, PNG, atau WebP, maksimal 3 MB)<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+   <div class="form-end"><button class="btn" id="save" type="submit">Simpan menu</button><button class="btn ghost" id="cancel" type="button">Batal</button></div>
+  </form>
+  <div class="filters" id="filters"></div>
+  <p id="msg" role="alert" hidden></p>
+  <p id="demo" hidden>Mode demo: Supabase belum diisi, jadi perubahan hilang saat halaman dimuat ulang.</p>
+  <p id="status">Memuat menu…</p>
+  <ul id="list"></ul>
+ </div></section>
+</main>
+
+<footer id="kontak"><div class="wrap">
+ <div class="contact">
+  <div><h2>Mampir ke COQY</h2><p>Untuk pemesanan, kerja sama, atau sekadar bertanya soal biji kopi.</p></div>
+  <div><h3>Alamat &amp; jam buka</h3><p>[Alamat kedai]<br>[Hari dan jam buka]</p></div>
+  <div><h3>Hubungi kami</h3><p>[Nomor WhatsApp]<br>[Email]<br>[Akun Instagram]</p></div>
+ </div>
+ <form id="login" hidden novalidate>
+  <label>Email<input id="email" type="email" autocomplete="username"></label>
+  <label>Kata sandi<input id="sandi" type="password" autocomplete="current-password"></label>
+  <button class="btn" type="submit">Masuk</button>
+  <p id="loginMsg" role="alert"></p>
+ </form>
+ <div class="fine">© 2026 COQY Coffee · <button class="link" id="auth" type="button" hidden>Masuk pengelola</button></div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== ISI DUA BARIS INI (Supabase > Project Settings > API) ===== */
+const SUPABASE_URL="https://eadpjixphsazjushqvvy.supabase.co";
+const SUPABASE_KEY="sb_publishable_6xft0JAO7k97YyxIjQun-g_I7EiMvLF"; // anon / publishable, JANGAN service_role
+(()=>{
+const $=id=>document.getElementById(id);
+const CATS=["Semua","Kopi","Non-kopi","Camilan"];
+const SAMPLE=[
+ ["Kopi Susu COQY","Espresso, susu segar, dan gula aren.",22000,"Kopi"],
+ ["Americano","Espresso dengan air, bersih dan tegas.",20000,"Kopi"],
+ ["Cokelat Panas","Cokelat pekat dengan susu hangat.",24000,"Non-kopi"],
+ ["Pisang Goreng","Pisang goreng renyah, enak untuk teman ngopi.",18000,"Camilan"]
+].map((a,i)=>({id:"s"+i,nama:a[0],deskripsi:a[1],harga:a[2],kategori:a[3],dibuat:i}));
+let items=[],filter="Semua",editable=false,loaded=false,pending=null,store=null;
+
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function fail(t){$("msg").textContent=t;$("msg").hidden=!t}
+
+function render(){
+ $("addBtn").hidden=!editable;
+ if(!editable)$("form").hidden=true;
+ $("filters").replaceChildren(...CATS.map(c=>{const b=el("button","chip",c);b.type="button";b.setAttribute("aria-pressed",c===filter);b.onclick=()=>{filter=c;pending=null;render()};return b}));
+ const shown=items.filter(m=>filter==="Semua"||m.kategori===filter).sort((a,b)=>(a.dibuat||0)-(b.dibuat||0));
+ $("list").replaceChildren(...shown.map(m=>{
+  const li=el("li","item"),row=el("div","row");
+  row.append(el("h3","",String(m.nama||"")),el("span","price","Rp "+(Number(m.harga)||0).toLocaleString("id-ID")));
+  const meta=el("div","meta");meta.append(el("span","tag",String(m.kategori||"")));
+  if(editable){
+   const sure=pending===m.id;
+   const d=el("button","del"+(sure?" confirm":""),sure?"Klik lagi untuk menghapus":"Hapus");
+   d.type="button";d.setAttribute("aria-label",(sure?"Konfirmasi hapus ":"Hapus ")+m.nama);
+   d.onclick=async()=>{
+    if(!sure){pending=m.id;render();return}
+    d.disabled=true;pending=null;fail("");
+    try{await store.remove(m)}catch(e){fail("Menu belum terhapus. Coba lagi.");render()}
+   };
+   meta.append(d);
+  }
+  if(m.foto_url){const img=el("img");img.src=m.foto_url;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();li.append(img)}
+  li.append(row);if(m.deskripsi)li.append(el("p","",String(m.deskripsi)));li.append(meta);return li;
+ }));
+ if(loaded){$("status").hidden=shown.length>0;$("status").textContent=items.length?"Belum ada menu di kategori ini.":editable?"Menu masih kosong. Klik “+ Tambah menu” untuk mengisi.":"Menu segera hadir."}
+}
+
+$("addBtn").onclick=()=>{$("form").hidden=false;$("nama").focus()};
+$("cancel").onclick=()=>{$("form").reset();$("form").hidden=true;fail("")};
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const nama=$("nama").value.trim(),raw=$("harga").value,harga=Number(raw);
+ if(!nama){fail("Isi nama menu dulu.");$("nama").focus();return}
+ if(raw===""||!(harga>=0)){fail("Isi harga dengan angka, misalnya 22000.");$("harga").focus();return}
+ const file=$("foto").files[0];
+ if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024)){fail("Pilih foto JPG, PNG, atau WebP berukuran maksimal 3 MB.");return}
+ fail("");$("save").disabled=true;
+ try{
+  await store.add({nama,harga,kategori:$("kategori").value,deskripsi:$("deskripsi").value.trim(),dibuat:Date.now()},file);
+  filter="Semua";$("form").reset();$("form").hidden=true;render();
+ }catch(err){fail("Menu belum tersimpan. Coba lagi.")}
+ $("save").disabled=false;
+});
+
+/* Mode demo: dipakai selama URL dan key Supabase belum diisi */
+function demoMode(){
+ items=SAMPLE.slice();
+ store={add:async(m,file)=>{items.push({...m,id:"m"+m.dibuat,foto_url:file?URL.createObjectURL(file):null});render()},
+        remove:async m=>{items=items.filter(x=>x.id!==m.id);render()}};
+ $("demo").hidden=false;editable=loaded=true;render();
+}
+
+function supabaseMode(){
+ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const BUCKET="menu-foto";
+ const check=r=>{if(r.error)throw r.error;return r.data};
+ async function load(){
+  const data=check(await sb.from("menu").select("*").order("dibuat"));
+  items=data;loaded=true;render();
+ }
+ store={
+  add:async(m,file)=>{
+   let foto_path=null,foto_url=null;
+   if(file){
+    foto_path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+file.type.split("/")[1];
+    check(await sb.storage.from(BUCKET).upload(foto_path,file,{contentType:file.type}));
+    foto_url=sb.storage.from(BUCKET).getPublicUrl(foto_path).data.publicUrl;
+   }
+   const r=await sb.from("menu").insert({...m,foto_path,foto_url});
+   if(r.error){if(foto_path)await sb.storage.from(BUCKET).remove([foto_path]);throw r.error}
+   await load().catch(()=>fail("Menu tersimpan. Muat ulang halaman untuk melihatnya."));
+  },
+  remove:async m=>{
+   const gone=check(await sb.from("menu").delete().eq("id",m.id).select());
+   if(!gone.length)throw new Error("ditolak");
+   if(m.foto_path)await sb.storage.from(BUCKET).remove([m.foto_path]);
+   items=items.filter(x=>x.id!==m.id);render();
+  }
+ };
+ async function refreshUser(session){
+  let ok=false;
+  if(session){const r=await sb.rpc("is_editor");ok=r.data===true}
+  editable=ok;pending=null;
+  $("auth").textContent=session?"Keluar":"Masuk pengelola";
+  $("auth").dataset.in=session?"1":"";
+  if(session){$("login").hidden=true;fail(ok?"":"Akun ini belum terdaftar sebagai pengelola menu.")}else fail("");
+  render();
+ }
+ $("auth").hidden=false;
+ $("auth").onclick=async()=>{
+  if($("auth").dataset.in){await sb.auth.signOut()}
+  else{$("login").hidden=!$("login").hidden;if(!$("login").hidden)$("email").focus()}
+ };
+ $("login").addEventListener("submit",async e=>{
+  e.preventDefault();$("loginMsg").textContent="";
+  const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("sandi").value});
+  if(r.error)$("loginMsg").textContent="Gagal masuk. Periksa email dan kata sandi.";else $("login").reset();
+ });
+ sb.auth.onAuthStateChange((_e,session)=>setTimeout(()=>refreshUser(session),0));
+ load().catch(()=>{loaded=true;render();$("status").hidden=false;$("status").textContent="Menu tidak bisa dimuat. Periksa koneksi lalu muat ulang halaman."});
+}
+
+render();
+if(SUPABASE_URL.startsWith("ISI_")||SUPABASE_KEY.startsWith("ISI_"))demoMode();
+else if(window.supabase)supabaseMode();
+else{loaded=true;render();$("status").textContent="Menu tidak bisa dimuat. Muat ulang halaman."}
+})();
+</script>
+</body>
+</html>
